@@ -1,0 +1,37 @@
+{
+  "title": "Harbor Sound Festival",
+  "timezone": "America/New_York",
+  "days": [
+    {"id": "2027-06-11", "label": "Friday", "date": "June 11"},
+    {"id": "2027-06-12", "label": "Saturday", "date": "June 12"},
+    {"id": "2027-06-13", "label": "Sunday", "date": "June 13"}
+  ],
+  "stages": [
+    {"id": "pier", "name": "Pier Stage", "note": "Main waterfront stage"},
+    {"id": "hangar", "name": "The Hangar", "note": "Indoor discovery stage"},
+    {"id": "deck", "name": "Sunset Deck", "note": "Open-air DJ sets"}
+  ],
+  "sessions": [
+    {"id": "maya-vale", "day": "2027-06-11", "stage": "pier", "title": "Maya Vale", "genre": "Indie pop", "description": "Warm synths and close harmonies.", "start": "2027-06-11T22:00:00Z", "end": "2027-06-11T22:50:00Z"},
+    {"id": "glass-atlas", "day": "2027-06-11", "stage": "hangar", "title": "Glass Atlas", "genre": "Alternative", "description": "Guitar-driven rhythms and expansive melodies.", "start": "2027-06-11T22:30:00Z", "end": "2027-06-11T23:20:00Z"},
+    {"id": "soft-signals", "day": "2027-06-11", "stage": "deck", "title": "Soft Signals", "genre": "Electronic", "description": "A sunset set built around downtempo house.", "start": "2027-06-11T23:00:00Z", "end": "2027-06-12T00:00:00Z"},
+    {"id": "copper-thread", "day": "2027-06-11", "stage": "pier", "title": "Copper Thread", "genre": "Folk", "description": "Fingerpicked guitar and three-part harmonies.", "start": "2027-06-11T23:20:00Z", "end": "2027-06-12T00:10:00Z"},
+    {"id": "tidal-forms", "day": "2027-06-11", "stage": "hangar", "title": "Tidal Forms", "genre": "Jazz fusion", "description": "An improvised set with trumpet and electric keys.", "start": "2027-06-12T00:10:00Z", "end": "2027-06-12T01:00:00Z"},
+    {"id": "violet-current", "day": "2027-06-11", "stage": "pier", "title": "Violet Current", "genre": "Dream pop", "description": "Layered guitars and a full-band closing set.", "start": "2027-06-12T01:15:00Z", "end": "2027-06-12T02:10:00Z"},
+    {"id": "afterimage", "day": "2027-06-11", "stage": "deck", "title": "Afterimage", "genre": "House", "description": "A late set of warm, percussive house.", "start": "2027-06-12T02:30:00Z", "end": "2027-06-12T03:30:00Z"},
+    {"id": "lumen-field", "day": "2027-06-12", "stage": "deck", "title": "Lumen Field", "genre": "Ambient", "description": "An opening set of field recordings and soft electronics.", "start": "2027-06-12T21:30:00Z", "end": "2027-06-12T22:15:00Z"},
+    {"id": "lark-and-low", "day": "2027-06-12", "stage": "pier", "title": "Lark & Low", "genre": "Folk rock", "description": "Two singer-songwriters backed by a touring quartet.", "start": "2027-06-12T22:15:00Z", "end": "2027-06-12T23:00:00Z"},
+    {"id": "parallel-lines", "day": "2027-06-12", "stage": "hangar", "title": "Parallel Lines", "genre": "Post-punk", "description": "A tightly wound set of bass, drums, and spoken vocals.", "start": "2027-06-12T22:40:00Z", "end": "2027-06-12T23:20:00Z"},
+    {"id": "relay-unit", "day": "2027-06-12", "stage": "deck", "title": "Relay Unit", "genre": "UK garage", "description": "Two-step and broken beats from a pair of local DJs.", "start": "2027-06-12T23:40:00Z", "end": "2027-06-13T00:25:00Z"},
+    {"id": "night-orchard", "day": "2027-06-12", "stage": "hangar", "title": "Night Orchard", "genre": "Soul", "description": "Horn-led arrangements and warm live grooves.", "start": "2027-06-13T00:30:00Z", "end": "2027-06-13T01:25:00Z"},
+    {"id": "highwater", "day": "2027-06-12", "stage": "pier", "title": "Highwater", "genre": "Alternative rock", "description": "An extended set under the waterfront lights.", "start": "2027-06-13T01:25:00Z", "end": "2027-06-13T02:30:00Z"},
+    {"id": "lantern-mix", "day": "2027-06-12", "stage": "deck", "title": "Lantern Mix", "genre": "Disco", "description": "A vinyl set that runs past midnight.", "start": "2027-06-13T03:30:00Z", "end": "2027-06-13T04:20:00Z"},
+    {"id": "paper-moons", "day": "2027-06-13", "stage": "pier", "title": "Paper Moons", "genre": "Indie folk", "description": "Acoustic storytelling and layered vocals.", "start": "2027-06-13T21:00:00Z", "end": "2027-06-13T21:45:00Z"},
+    {"id": "adrift-trio", "day": "2027-06-13", "stage": "hangar", "title": "Adrift Trio", "genre": "Contemporary jazz", "description": "Piano, upright bass, and brushed percussion.", "start": "2027-06-13T21:30:00Z", "end": "2027-06-13T22:15:00Z"},
+    {"id": "gold-hour", "day": "2027-06-13", "stage": "deck", "title": "Gold Hour", "genre": "Disco", "description": "A golden-hour blend of disco and funk.", "start": "2027-06-13T22:10:00Z", "end": "2027-06-13T23:00:00Z"},
+    {"id": "halflight", "day": "2027-06-13", "stage": "pier", "title": "Halflight", "genre": "Indie rock", "description": "Bright guitar melodies and a driving live set.", "start": "2027-06-13T22:55:00Z", "end": "2027-06-13T23:45:00Z"},
+    {"id": "field-notes", "day": "2027-06-13", "stage": "hangar", "title": "Field Notes", "genre": "Experimental", "description": "Modular textures and tape loops.", "start": "2027-06-13T23:30:00Z", "end": "2027-06-14T00:15:00Z"},
+    {"id": "north-of-blue", "day": "2027-06-13", "stage": "pier", "title": "North of Blue", "genre": "Indie soul", "description": "A full-band closing performance on the waterfront.", "start": "2027-06-14T00:30:00Z", "end": "2027-06-14T01:30:00Z"},
+    {"id": "commonwave", "day": "2027-06-13", "stage": "deck", "title": "Commonwave", "genre": "Electronic", "description": "One last dance set on the open-air deck.", "start": "2027-06-14T01:15:00Z", "end": "2027-06-14T02:15:00Z"}
+  ]
+}
