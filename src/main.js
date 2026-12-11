@@ -5,6 +5,7 @@ import scheduleUrl from './data/harbor-sound.json?url';
 import { icon } from './icons.js';
 import { filterSessions, findConflicts, parseSchedule, zoneLabel } from './schedule.js';
 import { readPreferences, resolveZone, serializePreferences, storageKey } from './preferences.js';
+import { oppositeTheme, readTheme, resolveTheme, themeKey } from './theme.js';
 import { element, emptyState, numbered, sessionList, stageDot, symbol } from './view.js';
 
 const get = (id) => document.getElementById(id);
@@ -21,6 +22,32 @@ const ui = {
   error: get('load-error'), retry: get('retry'), storage: get('storage-message'), announcement: get('announcement'),
 };
 for (const placeholder of document.querySelectorAll('[data-icon]')) placeholder.innerHTML = icon(placeholder.dataset.icon);
+
+const themeToggle = get('theme-toggle');
+const themeColor = document.querySelector('meta[name="theme-color"]');
+const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+function storedTheme() {
+  try { return readTheme(localStorage.getItem(themeKey)); } catch { return null; }
+}
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeColor.content = theme === 'dark' ? '#0b0c16' : '#f6f6fb';
+  const label = 'Switch to ' + oppositeTheme(theme) + ' theme';
+  themeToggle.setAttribute('aria-label', label);
+  themeToggle.title = label;
+}
+
+applyTheme(resolveTheme(storedTheme(), systemDark.matches));
+themeToggle.addEventListener('click', () => {
+  const next = oppositeTheme(document.documentElement.dataset.theme);
+  applyTheme(next);
+  try { localStorage.setItem(themeKey, next); } catch { /* the theme still applies for this visit */ }
+});
+systemDark.addEventListener('change', (event) => {
+  if (!storedTheme()) applyTheme(event.matches ? 'dark' : 'light');
+});
 
 let schedule;
 let stages;
@@ -218,6 +245,7 @@ ui.workspace.addEventListener('click', (event) => {
 });
 window.addEventListener('hashchange', () => setView(true));
 window.addEventListener('storage', (event) => {
+  if (event.key === themeKey || event.key === null) applyTheme(resolveTheme(storedTheme(), systemDark.matches));
   if (validIds && (event.key === storageKey || event.key === null)) {
     preferences = readPreferences(event.newValue, validIds);
     renderContent();

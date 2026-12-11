@@ -11,7 +11,7 @@
     "build": "vite build --base=./",
     "preview": "vite preview",
     "lint": "eslint .",
-    "test": "node --test --experimental-test-coverage --test-coverage-include=src/schedule.js --test-coverage-include=src/preferences.js --test-coverage-lines=85 tests/*.test.js",
+    "test": "node --test --experimental-test-coverage --test-coverage-include=src/schedule.js --test-coverage-include=src/preferences.js --test-coverage-include=src/theme.js --test-coverage-lines=85 tests/*.test.js",
     "test:e2e": "playwright test",
     "screenshots": "node tools/screenshots.mjs"
   },

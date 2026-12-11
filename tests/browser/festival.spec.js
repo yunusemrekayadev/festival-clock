@@ -103,3 +103,21 @@ test('keeps a working plan when local storage writes are blocked', async ({ page
   await expect(save).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByText(/This browser is blocking local storage/)).toBeVisible();
 });
+
+test('follows the system color scheme and remembers the theme toggle', async ({ browser }) => {
+  const context = await browser.newContext({ colorScheme: 'dark' });
+  const page = await context.newPage();
+  try {
+    await page.goto('/');
+    const root = page.locator('html');
+    await expect(root).toHaveAttribute('data-theme', 'dark');
+    await expect(page.getByText('7 sessions', { exact: true })).toBeVisible();
+    const dark = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+    expect(dark.violations).toEqual([]);
+    await page.getByRole('button', { name: 'Switch to light theme' }).click();
+    await expect(root).toHaveAttribute('data-theme', 'light');
+    await page.reload();
+    await expect(root).toHaveAttribute('data-theme', 'light');
+    await expect(page.getByRole('button', { name: 'Switch to dark theme' })).toBeVisible();
+  } finally { await context.close(); }
+});

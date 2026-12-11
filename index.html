@@ -4,7 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Browse the Harbor Sound festival schedule, save your favorite sets, and spot schedule overlaps.">
-    <meta name="theme-color" content="#f8f7f2">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f6f6fb">
+    <script>
+      (() => {
+        let theme = null;
+        try { theme = localStorage.getItem('festival-clock.theme'); } catch { /* storage blocked */ }
+        if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <title>Festival Clock — Harbor Sound</title>
   </head>
@@ -20,15 +29,21 @@
           <a id="schedule-link" href="#schedule" aria-current="page">Schedule</a>
           <a id="plan-link" href="#plan">My plan <span id="nav-count" class="nav-count" aria-hidden="true">0</span></a>
         </nav>
-        <div class="zone-control">
-          <span data-icon="globe"></span>
-          <label class="visually-hidden" for="timezone">Time zone</label>
-          <select id="timezone">
-            <option value="festival">Festival time (ET)</option>
-            <option value="local">My local time</option>
-            <option value="utc">UTC</option>
-          </select>
-          <span data-icon="chevron"></span>
+        <div class="header-actions">
+          <div class="zone-control">
+            <span data-icon="globe"></span>
+            <label class="visually-hidden" for="timezone">Time zone</label>
+            <select id="timezone">
+              <option value="festival">Festival time (ET)</option>
+              <option value="local">My local time</option>
+              <option value="utc">UTC</option>
+            </select>
+            <span data-icon="chevron"></span>
+          </div>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+            <span class="theme-icon theme-icon-dark" data-icon="moon"></span>
+            <span class="theme-icon theme-icon-light" data-icon="sun"></span>
+          </button>
         </div>
       </div>
     </header>

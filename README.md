@@ -12,6 +12,12 @@ Festival Clock is a web planner for a fictional three-day music festival. Browse
 | --- | --- |
 | <img src="docs/screenshots/schedule-mobile.png" alt="Festival Clock schedule at a 390-pixel mobile viewport" width="300"> | ![Saved sets with named time conflicts](docs/screenshots/saved-plan.png) |
 
+Dark theme:
+
+![Festival Clock schedule in the dark theme with two overlapping saved sets](docs/screenshots/schedule-dark.png)
+
+<img src="docs/screenshots/schedule-mobile-dark.png" alt="Festival Clock schedule in the dark theme at a 390-pixel mobile viewport" width="300">
+
 ## Features
 
 - Explore 21 fictional sets across three festival days and three stages.
@@ -19,8 +25,25 @@ Festival Clock is a web planner for a fictional three-day music festival. Browse
 - Display festival time, the browser's local time, or UTC. Dates are shown on sets that shift to a different calendar day.
 - Save and remove sessions and see which other saved sets overlap.
 - Keep the plan and time-zone preference after reload. Changes also sync between tabs on the same origin.
+- Switch between light and dark themes. The app follows the system color scheme until you pick one with the header toggle, and it remembers that choice.
 - Use controls by keyboard. The app provides a skip link, visible focus, explicit button state, and announcements for search results and saves.
 - Retry schedule loading after a failed request. If browser storage is blocked, the current session can still be planned.
+
+## Design and theming
+
+The interface uses a sticky translucent header, a pill-shaped view switcher, a gradient hero, and card-based session rows with a colored stage stripe. Display type is Space Grotesk and body text is Inter.
+
+All colors are CSS custom properties at the top of `src/styles.css`. The light palette is the default and `:root[data-theme="dark"]` overrides it, so every component switches together.
+
+| Token | Light | Dark | Used for |
+| --- | --- | --- | --- |
+| `--primary` | `#2F43E6` | `#8E9CFF` | Buttons, saved state, focus rings |
+| `--hero-from` → `--hero-to` | `#2F43E6` → `#5A36E0` | `#1F2CA8` → `#3F2499` | Hero and logo gradient |
+| `--lime` | `#DFFC82` | `#DFFC82` | Hero accents |
+| `--bg` / `--surface` | `#F6F6FB` / `#FFFFFF` | `#0B0C16` / `#141627` | Page and cards |
+| `--danger` on `--warning-bg` | `#8B3617` on `#FFF0DD` | `#FDBA8C` on `#3A2414` | Overlap warnings |
+
+A small inline script in `index.html` sets `data-theme` before the first paint, using the stored choice (`festival-clock.theme` in localStorage) or `prefers-color-scheme`. Without a stored choice, the page also follows later system changes. `src/theme.js` holds the pure theme rules and has unit tests. Animations are turned off when the system asks for reduced motion.
 
 ## Stack and architecture
 
@@ -86,11 +109,13 @@ festival-clock/
 │   ├── preferences.js
 │   ├── schedule.js
 │   ├── styles.css
+│   ├── theme.js
 │   └── view.js
 ├── tests/
 │   ├── browser/festival.spec.js
 │   ├── preferences.test.js
-│   └── schedule.test.js
+│   ├── schedule.test.js
+│   └── theme.test.js
 ├── tools/screenshots.mjs
 ├── index.html
 └── playwright.config.js
@@ -117,7 +142,7 @@ npx playwright install chromium
 npm run test:e2e
 ~~~
 
-The unit tests enforce at least 85% line coverage on `schedule.js` and `preferences.js`. Browser tests check filters, overlap persistence, time-zone changes, keyboard behavior, layout at several viewport widths, and recovery after a failed data request. Playwright also runs axe-core checks against the schedule at mobile width.
+The unit tests enforce at least 85% line coverage on `schedule.js`, `preferences.js`, and `theme.js`. Browser tests check filters, overlap persistence, time-zone changes, keyboard behavior, layout at several viewport widths, recovery after a failed data request, and the theme toggle. Playwright also runs axe-core checks against the schedule at mobile width and in the dark theme.
 
 GitHub Actions tests `main`, `dev`, and `test`. Every branch produces a tested static build artifact. The `main` environment publishes to GitHub Pages. The `dev` and `test` environments record verified previews with downloadable builds. In a fork, select **GitHub Actions** as the Pages source to publish its `main` branch. Commits follow Conventional Commits.
 
